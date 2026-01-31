@@ -1,0 +1,241 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>G14 Burger</title>
+        <link rel="shortcut icon" type="image/png" href="favicon.png" />
+        <link href="pc_reset.css" rel="stylesheet" />
+        <link href="layout.css" rel="stylesheet" />
+        <link href="style.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script src="cart.js" async></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+        <script src="script.js" defer></script>
+        <style>
+            @font-face {
+                font-family: 'PT Sans Narrow';
+                font-weight: 200;
+                src: url('ptsan.woff') format('woff'),
+                url('ptsan.woff2') format('woff2');
+            }
+            .review {
+                font-family: 'PT Sans Narrow', sans-serif;
+                display: flex;
+                justify-content: space-around;
+                text-align: center;
+                background-color: rgba(18, 22, 25, 255);
+                padding-top: 50px;
+                color: white;
+            }
+            .review img {
+                width: 200px;
+                border-radius: 50%;
+            }
+            #review1, #review2, #review3 {
+                background-color: rgb(37, 44, 48);
+                border-radius: 15px 15px 15px 15px;
+                width: 400px;
+                padding: 50px;
+                box-shadow: 20px;
+                transition: 0.4s ease-in-out;
+            }
+            .review h1 {
+                font-size: 1.4em;
+                margin: 20px;
+            }
+            .review dd {
+                line-height: 25px;
+                font-size: 1.15em;
+                margin-top: 25px;
+            }
+            .checked {
+                color: rgba(255,200,81, 0.9);
+            }
+            #review1:hover, #review2:hover, #review3:hover {
+                transform: scale(1.1);
+                background-color: #ccc;
+                color: black;
+            }
+            #gif {
+                width: 150px;
+                height: 150px;
+                background-color: none;
+                position: fixed;
+                animation-name: burger;
+                animation-duration: 4s;
+                animation-direction: alternate;
+                animation-iteration-count: infinite;
+                z-index: 500;
+            }
+            #gif:hover {
+                cursor: pointer;
+            }
+            @keyframes burger {
+                0%   { left:-10%; top:80%;}
+                100% { left:5%; top:80%;}
+            }
+            #audio{
+                position: absolute;
+                left: -9999px;
+            }
+            #logo:hover {
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <img id="logo" src="logo.png" alt=""/>
+            <div id="zigzag"></div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="home.html" class="active1">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="menu1.html">Menu</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><button onclick="toggleSideCart()" class="cart">Cart&nbsp; &nbsp; &nbsp; <span id="cart-count">0</span></button></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="adbackground">
+            <video class="ad" autoplay muted loop>
+                <source src="ad.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <img src="burger.gif" id="gif">
+        <audio id="audio" src="song.mp3"></audio>
+        <audio id="audio2" src="song2.mp3"></audio>
+        <nav class="homebar" id="homebar">
+            <ul>
+                <li><a href="home.html#homebar" class="active3">CUSTOMER REVIEWS</a></li>
+                <li><a href="home2.html#homebar">WORKING HOURS</a></li>
+                <li><a href="home3.html#homebar">EVENTS</a></li>
+            </ul>
+        </nav>
+        <div class="review" >
+            <div id="review1">
+                <img src="review/minji.PNG">
+                <h1>Kim Minji</h1>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star"></span>
+                <dd>The moment I walked in, I was greeted by a<br/>
+                    warm and inviting atmosphere. The cozy<br/>
+                    seating arrangements and tasteful decor<br/>
+                    created the perfect setting for enjoying<br/>
+                    a delicious meal. Whether you're dining solo,<br/> 
+                    with friends, or as a family, the atmosphere<br/>
+                    here is just right.
+                </dd>
+            </div>
+            <div id="review2">
+                <img src="review/haerin.gif">
+                <h1>Haerin Kang</h1>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <dd>Given the generous portion sizes and the<br/>
+                    quality of the food, I found the prices<br/>
+                    to be very reasonable. I left feeling<br/>
+                    satisfied and felt like I got excellent<br/>
+                    value for my money.
+                </dd>
+            </div>
+            <div id="review3">
+                <img src="review/hanni.jpg">
+                <h1>Hanni Pham</h1>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <span class="fa fa-star checked"></span>
+                <dd>Outstanding burgers, friendly service,<br/>
+                    and great value. G14 Burger Shop is a<br/>
+                    top-notch choice for burger lovers.<br/>
+                    Highly recommended!
+                </dd>
+            </div>
+        </div>
+        <div id="divider1">
+            <span id="divider2"></span>
+        </div>
+        <button class="chatbot-toggler">
+            <span class="material-symbols-rounded">mode_comment</span>
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        <div class="chatbot">
+            <header>
+              <h2>Chatbot</h2>
+              <span class="close-btn material-symbols-outlined">close</span>
+            </header>
+            <ul class="chatbox">
+              <li class="chat incoming">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <p>Hi there!<br>How can I help you today?</p>
+              </li>
+            </ul>
+            <div class="chat-input">
+              <textarea placeholder="Enter a message..." spellcheck="false" required></textarea>
+              <span id="send-btn" class="material-symbols-rounded">send</span>
+            </div>
+        </div>
+        <div id="side-cart">
+            <h1>Your Cart</h1>
+            <ul id="cart-items"></ul>
+            <p>Total: <span id="cart-total">RM 0.00</span></p>
+            <button class="checkout" onclick="checkout()">Checkout</button>
+            <button class="closecart" onclick="toggleSideCart()">Close Cart</button>
+        </div>
+        <div id="service">
+            <div id="service1">
+                <img id="delivery" src="delivery.png" />
+                <h1>Quick Delivery</h1>
+                <p>
+                    No need to deal with traffic, parking, or waiting in line.<br />You can enjoy our food from the comfort of your home, office, or<br />wherever hunger strikes.
+                </p>
+            </div>
+            <div id="service2">
+                <img id="ingredient" src="ingredient.png" />
+                <h1>Quality Ingredients</h1>
+                <p>  
+                    Our dedication to quality begins with sourcing ingredients<br />directly from trusted local farmers and producers. This ensures that<br />every dish is made with the freshest seasonal<br />produce and meats.
+                </p>
+            </div>
+            <div id="service3">
+                <img id="fork" src="fork.png" />
+                <h1>Tasty Food</h1>
+                <p>
+                    Experience classic favorites reinvented with a modern twist,<br />capturing the best of both worlds.
+                </p>
+            </div>
+        </div>
+        <footer>
+            <div id="findus">
+                <h1>Find Us At</h1>
+                <address>
+                    <p>
+                        TARUMT<br \>
+                        Jalan Genting Kelang<br \> 
+                        Setapak, 53300 Kuala Lumpur
+                    </p>
+                </address>
+                <p>
+                    Monday - Sunday : 8:00 AM - 10:00 PM
+                </p>
+            </div>
+            <div id="contactus">
+                <h1>Contact Us<br \></h1>
+                Call us: <a href="tel:+1123456789">+123456789</a> <br \>
+                Email us: <a href="mailto:g14burger@gmail.com">g14burger@gmail.com</a>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>G14 Burger</title>
+        <link rel="shortcut icon" type="image/png" href="favicon.png" />
+        <link href="pc_reset.css" rel="stylesheet" />
+        <link href="layout.css" rel="stylesheet" />
+        <link href="style.css" rel="stylesheet" />
+        <script src="cart.js" async></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+        <script src="script.js" defer></script>
+        <style>
+            @font-face {
+                font-family: 'PT Sans Narrow';
+                font-weight: 200;
+                src: url('ptsan.woff') format('woff'),
+                url('ptsan.woff2') format('woff2');
+            }
+            .faq {
+                font-family: 'PT Sans Narrow';
+                text-align: center;
+                background-color: rgba(18, 22, 25, 255);
+            }
+            .faq p {
+                margin: 20px;
+                font-size: 1.15em;
+            }
+            .accordion {
+                background-color: rgb(37, 44, 48);
+                color: white;
+                cursor: pointer;
+                padding: 18px;
+                width: 40%;
+                border: none;
+                text-align: left;
+                outline: none;
+                border-radius: 9px;
+                margin-top: 40px;
+                font-size: 15px;
+                transition: 0.4s;
+            }
+            .active, .accordion:hover {
+                background-color: #ccc;
+                color: black;
+                transform: scale(1.1);
+            }
+            .accordion:after {
+                content: '\002B';
+                color: #777;
+                font-weight: bold;
+                float: right;
+                margin-left: 5px;
+            }
+            .active:after {
+                content: "\2212";
+            }
+            .panel {
+                margin-top: 3px;
+                margin-left: 30%;
+                width: 40%;
+                padding: 0 40px;
+                background-color: white;
+                max-height: 0;
+                overflow: hidden;
+                border-radius: 9px;
+                transition: max-height 0.2s ease-out;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <img id="logo" src="logo.png" alt=""/>
+            <div id="zigzag"></div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="menu1.html">Menu</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="faq.html" class="active1">FAQ</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                <li><button onclick="toggleSideCart()" class="cart">Cart&nbsp; &nbsp; &nbsp; <span id="cart-count">0</span></button></li>
+                </ul>
+            </nav>
+        </header>
+        <h1 class="yellowheader">
+            FAQ
+        </h1>
+        <div class="faq">
+            <button class="accordion">1. Where is the shop located?</button>
+            <div class="panel">
+                <p>We were located at TARUMT, Jalan Genting Kelang, Setapak, 53300 Kuala Lumpur.</p>
+            </div>
+            <button class="accordion">2. What are your business hours?</button>
+            <div class="panel">
+                <p>Our burger shop is open everyday, 8:00 AM to 9:00 PM.</p>
+            </div>
+            <button class="accordion">3. Do you offer vegetarian or vegan options?</button>
+            <div class="panel">
+                <p>Yes, we have a variety of vegetarian and vegan sides options.</p>
+            </div>
+            <button class="accordion">4. Can I customize my burger?</button>
+            <div class="panel">
+                <p>No, unfortunately. You can only buy burger that are only on the menu.</p>
+            </div>
+            <button class="accordion">5. Do you offer delivery?</button>
+            <div class="panel">
+                <p>Yes, we offer delivery services within a 10-mile radius. You can place an order online or call our hotline for delivery</p>
+            </div>
+            <button class="accordion">6. What payment method do you accept?</button>
+            <div class="panel">
+                <p>We accept cash, credit cards, and e-wallet like Apple Pay and Touch n Go for your convenience.</p>
+            </div>
+            <button class="accordion">7. Can I book a table for a large group or event?</button>
+            <div class="panel">
+                <p>Yes, we accept reservations for large groups and events. Contact us in advance to make arrangements.</p>
+            </div>
+            <button class="accordion">8. How can I provide feedback or suggestions?</button>
+            <div class="panel">
+                <p>We welcome your feedback and suggestions. You can reach out to us through our website's contact form or speak to our staff during your visit.</p>
+            </div>
+        </div>
+        <div id="divider1">
+            <span id="divider2"></span>
+        </div>
+        <button class="chatbot-toggler">
+            <span class="material-symbols-rounded">mode_comment</span>
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        <div class="chatbot">
+            <header>
+              <h2>Chatbot</h2>
+              <span class="close-btn material-symbols-outlined">close</span>
+            </header>
+            <ul class="chatbox">
+              <li class="chat incoming">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <p>Hi there!<br>How can I help you today?</p>
+              </li>
+            </ul>
+            <div class="chat-input">
+              <textarea placeholder="Enter a message..." spellcheck="false" required></textarea>
+              <span id="send-btn" class="material-symbols-rounded">send</span>
+            </div>
+        </div>
+        <div id="side-cart">
+            <h1>Your Cart</h1>
+            <ul id="cart-items"></ul>
+            <p>Total: <span id="cart-total">RM 0.00</span></p>
+            <button class="checkout" onclick="checkout()">Checkout</button>
+            <button class="closecart" onclick="toggleSideCart()">Close Cart</button>
+        </div>
+        <footer>
+            <div id="findus">
+                <h1>Find Us At</h1>
+                <address>
+                    <p>
+                        TARUMT<br \>
+                        Jalan Genting Kelang<br \> 
+                        Setapak, 53300 Kuala Lumpur
+                    </p>
+                </address>
+                <p>
+                    Monday - Sunday : 8:00 AM - 10:00 PM
+                </p>
+            </div>
+            <div id="contactus">
+                <h1>Contact Us<br \></h1>
+                Call us: <a href="tel:+1123456789">+123456789</a> <br \>
+                Email us: <a href="mailto:g14burger@gmail.com">g14burger@gmail.com</a>
+            </div>
+        </footer>
+        <script>
+            var acc = document.getElementsByClassName("accordion");
+            var i;
+            
+            for (i = 0; i < acc.length; i++) {
+              acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                  panel.style.maxHeight = null;
+                } else {
+                  panel.style.maxHeight = panel.scrollHeight + "px";
+                } 
+              });
+            }
+        </script>
+    </body>
+</html>

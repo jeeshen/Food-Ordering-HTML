@@ -1,0 +1,214 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>G14 Burger</title>
+        <link rel="shortcut icon" type="image/png" href="favicon.png" />
+        <link href="pc_reset.css" rel="stylesheet" />
+        <link href="layout.css" rel="stylesheet" />
+        <link href="style.css" rel="stylesheet" />
+        <script src="cart.js" async></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+        <script src="script.js" defer></script>
+        <style>
+            @font-face {
+                font-family: 'PT Sans Narrow';
+                font-weight: 200;
+                src: url('ptsan.woff') format('woff'),
+                url('ptsan.woff2') format('woff2');
+            }
+            .dessert {
+                font-family: 'PT Sans Narrow';
+                background-color: rgba(18, 22, 25, 255);
+                color: white;
+                align-items: center;
+                text-align: center;
+                line-height: 1.8em;
+                padding: 20px;
+            }
+            .firstslot  {
+                display: flex;
+                justify-content: center;
+                margin: 40px;
+            }
+            .firstslot img {
+                width: 250px;
+                border-radius: 20%;
+            }
+            .dessert dt {
+                text-decoration: none; 
+                font-size: 1.4em;
+            }
+            .dessert dd {
+                font-size: 1.1em;
+            }
+            .dessert p {
+                font-size: 1.2em;
+            }
+            .dessert1, .dessert2, .dessert3 {
+                background-color: rgb(37, 44, 48);
+                border-radius: 15px 15px 15px 15px;
+                padding: 10px;
+                box-shadow: 20px;
+                margin-left: 5%;
+                margin-right: 5%;
+                transition: 0.4s ease-out;
+            }
+            .dessert1:hover, .dessert2:hover, .dessert3:hover {
+                transform: scale(1.1);
+                background-color: #ccc;
+                color: black;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <img id="logo" src="logo.png" alt=""/>
+            <div id="zigzag"></div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="menu1.html" class="active1">Menu</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><button onclick="toggleSideCart()" class="cart">Cart&nbsp; &nbsp; &nbsp; <span id="cart-count">0</span></button></li>
+                </ul>
+            </nav>
+        </header>
+        <h1 class="yellowheader">
+            MENU
+        </h1>
+        <nav class="menu">
+            <ul>
+                <li><a href="menu1.html">BURGERS</a></li>
+                <li><a href="menu2.html">DRINKS</a></li>
+                <li><a href="menu3.html" class="active2">DESSERTS</a></li>
+                <li><a href="menu4.html">SIDES</a></li>
+            </ul>
+        </nav>
+        <div class="dessert">
+            <div class="firstslot">
+                <div class="dessert1">
+                    <img src="dessert/dessert1.png">
+                    <dt>Chill Bliss Creamery</dt>
+                    <dd>Scoops of frozen heaven.</dd>
+                    <p>RM 9.00</p>
+                    <button class="addtocart" onclick="playSound(), addItemToCart('Chill Bliss Creamery', 9.90, 'dessert/dessert1.png')">Add To Cart</button>
+                </div>
+                <div class="dessert2">
+                    <img src="dessert/dessert2.png">
+                    <dt>Sugar Swirl Delights</dt>
+                    <dd>Frosted with luscious, flavorful icing.</dd>
+                    <p>RM 5.00</p>
+                    <button class="addtocart" onclick="playSound(), addItemToCart('Sugar Swirl Delights', 5.00, 'dessert/dessert2.png')">Add To Cart</button>
+                </div>
+                <div class="dessert3">
+                    <img src="dessert/dessert3.png">
+                    <dt>Golden Flapjack Haven</dt>
+                    <dd>Buttery, melt-in-mouth morning pleasure.</dd>
+                    <p>RM 9.00</p>
+                    <button class="addtocart" onclick="playSound(), addItemToCart('Golden Flapjack Haven', 9.00, 'dessert/dessert3.png')">Add To Cart</button>
+                </div>
+            </div>
+            <div class="firstslot">
+                <div class="dessert1">
+                    <img src="dessert/dessert4.png">
+                    <dt>Berry Bliss Delight</dt>
+                    <dd>Luscious berry-infused dessert deight.</dd>
+                    <p>RM 12.50</p>
+                    <button class="addtocart" onclick="playSound(), addItemToCart('Berry Bliss Delight', 12.50, 'dessert/dessert4.png')">Add To Cart</button>
+                </div>
+                <div class="dessert2">
+                    <img src="dessert/dessert5.png">
+                    <dt>Pastel Petal Macarons</dt>
+                    <dd>Vibrant colors, elegant dessert choice.</dd>
+                    <p>RM 3.90</p>
+                    <button class="addtocart" onclick="playSound(), addItemToCart('Pastel Petal Macarons', 3.90, 'dessert/dessert5.png')">Add To Cart</button>
+                </div>
+                <div class="dessert3">
+                    <img src="dessert/dessert6.png">
+                    <dt>Decadent Chocolate Delight</dt>
+                    <dd>Irresistible dessert, cocoa embrace.</dd>
+                    <p>RM 12.00</p>
+                    <button class="addtocart" onclick="playSound(), addItemToCart('Decadent Chocolate Delight', 12.00, 'dessert/dessert6.png')">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+        <div id="divider1">
+            <span id="divider2"></span>
+        </div>
+        <button class="chatbot-toggler">
+            <span class="material-symbols-rounded">mode_comment</span>
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        <div class="chatbot">
+            <header>
+              <h2>Chatbot</h2>
+              <span class="close-btn material-symbols-outlined">close</span>
+            </header>
+            <ul class="chatbox">
+              <li class="chat incoming">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <p>Hi there!<br>How can I help you today?</p>
+              </li>
+            </ul>
+            <div class="chat-input">
+              <textarea placeholder="Enter a message..." spellcheck="false" required></textarea>
+              <span id="send-btn" class="material-symbols-rounded">send</span>
+            </div>
+        </div>
+        <div id="side-cart">
+            <h1>Your Cart</h1>
+            <ul id="cart-items"></ul>
+            <p>Total: <span id="cart-total">RM 0.00</span></p>
+            <button class="checkout" onclick="checkout()">Checkout</button>
+            <button class="closecart" onclick="toggleSideCart()">Close Cart</button>
+        </div>
+        <div id="service">
+            <div id="service1">
+                <img id="delivery" src="delivery.png" />
+                <h1>Quick Delivery</h1>
+                <p>
+                    No need to deal with traffic, parking, or waiting in line.<br />You can enjoy our food from the comfort of your home, office, or<br />wherever hunger strikes.
+                </p>
+            </div>
+            <div id="service2">
+                <img id="ingredient" src="ingredient.png" />
+                <h1>Quality Ingredients</h1>
+                <p>  
+                    Our dedication to quality begins with sourcing ingredients<br />directly from trusted local farmers and producers. This ensures that<br />every dish is made with the freshest seasonal<br />produce and meats.
+                </p>
+            </div>
+            <div id="service3">
+                <img id="fork" src="fork.png" />
+                <h1>Tasty Food</h1>
+                <p>
+                    Experience classic favorites reinvented with a modern twist,<br />capturing the best of both worlds.
+                </p>
+            </div>
+        </div>
+        <footer>
+            <div id="findus">
+                <h1>Find Us At</h1>
+                <address>
+                    <p>
+                        TARUMT<br \>
+                        Jalan Genting Kelang<br \> 
+                        Setapak, 53300 Kuala Lumpur
+                    </p>
+                </address>
+                <p>
+                    Monday - Sunday : 8:00 AM - 10:00 PM
+                </p>
+            </div>
+            <div id="contactus">
+                <h1>Contact Us<br \></h1>
+                Call us: <a href="tel:+1123456789">+123456789</a> <br \>
+                Email us: <a href="mailto:g14burger@gmail.com">g14burger@gmail.com</a>
+            </div>
+        </footer>
+    </body>
+</html>

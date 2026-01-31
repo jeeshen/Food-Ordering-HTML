@@ -1,0 +1,224 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>G14 Burger</title>
+    <link rel="shortcut icon" type="image/png" href="favicon.png" />
+    <link href="pc_reset.css" rel="stylesheet" />
+    <link href="layout.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="cart.js" async></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+    <script src="script.js" defer></script>
+    <style>
+        @font-face {
+          font-family: 'PT Sans Narrow';
+          font-weight: 200;
+          src: url('ptsan.woff') format('woff'),
+          url('ptsan.woff2') format('woff2');
+        }
+        .container {
+            font-family: 'PT Sans Narrow';
+            background-color: rgba(18, 22, 25, 255);
+            color: white;
+        }
+        .row {
+            font-family: 'PT Sans Narrow';
+            background-color: rgba(18, 22, 25, 255);
+            color: white;
+            display: flex;
+            justify-content: space-around;
+            margin: 50px;
+        }
+        .thankmessage {
+            padding: 40px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .deliveryoption {
+            font-size: 1.5em;
+            text-align: center;
+        }
+        .deliveryoption input {
+            margin-left: 50px;
+        }
+        .row fieldset {
+            padding: 40px;
+        }
+        .row fieldset legend {
+            font-size: 1.4em;
+        }
+        .row fieldset label {
+            font-size: 1.2em;
+        }
+        #deliveryInfo div{
+            margin: 40px;
+            align-items: center;
+        }
+        input {
+            padding: 15px;
+            font-size: 1.2em;
+            border-radius: 9px;
+        }
+        .send {
+          background-color: rgb(37, 44, 48);
+          color: white;
+          width: 250px;
+          height: 40px;
+          border-radius: 150px;
+          border-width: 0px;
+          cursor: pointer;
+          transition-duration: 0.3s;
+          font-family: 'PT Sans Narrow';
+          font-size: 1.3em;
+          margin-left: 43%;
+          margin-bottom: 40px;
+        }
+        .send:hover {
+          -webkit-transform: scale(1.1);
+          transform: scale(1.1); 
+        }
+        #pickupInfo div{
+            margin: 40px;
+            align-items: center;
+        }
+        #pickupInfo label {
+            margin-right: 30px;
+        }
+        #diningInfo div{
+            margin: 40px;
+            align-items: center;
+        }
+        #diningInfo label {
+            margin-right: 30px;
+        }
+        #deliveryInfo label {
+            margin-right: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img id="logo" src="logo.png" alt=""/>
+        <div id="zigzag"></div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="menu1.html">Menu</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><button onclick="toggleSideCart()" class="cart">Cart&nbsp; &nbsp; &nbsp; <span id="cart-count">0</span></button></li>
+            </ul>
+        </nav>
+    </header>
+    <h1 class="yellowheader" style="padding: 0;">
+        DELIVERY
+    </h1>
+    <div class="container">
+        <h1 class="thankmessage">Thank you for using our online ordering form for quick and easy orders. Please do fill up the details below to complete the order.</h1>
+        <form>
+            <div class="deliveryoption">
+                <input name="orderType" id="delivery" type="radio" checked onchange="turnOnDelivery()"/>
+                <label for="delivery">Delivery</label>
+    
+                <input name="orderType" id="pickup" type="radio" onchange="turnOnPickup()"/>
+                <label for="pickup">Pickup</label>
+
+                <input name="orderType" id="pickup" type="radio" onchange="turnOnDining()"/>
+                <label for="pickup">Dining in</label>
+            </div>
+            <div class="row">
+                    <fieldset id="deliveryInfo">
+                        <legend>Delivery Options</legend>
+                        <div>
+                            <label for="delBox">Delivery Date</label>
+                            <input name="delTime" id="delBox" type="date" />
+                        </div>
+                        <div>
+                            <label for="delBox">Delivery Time</label>
+                            <input name="delTime" id="delBox2" type="time" />
+                        </div>
+                    </fieldset>
+                    <fieldset id="pickupInfo">
+                        <legend>Pickup Options</legend>
+                        <div>
+                            <label for="pickupBox">Pickup Date</label>
+                            <input name="pickupTime" id="pickupBox" type="date" disabled />
+                        </div>
+                        <div>
+                            <label for="pickupBox">Pickup Time</label>
+                            <input name="pickupTime" id="pickupBox2" type="time" disabled />
+                        </div>
+                    </fieldset>
+                    <fieldset id="diningInfo">
+                        <legend>Dining In Options</legend>
+                        <div>
+                            <label for="diningBox">Dining In Date</label>
+                            <input name="diningTime" id="diningBox" type="date" disabled />
+                        </div>
+                        <div>
+                            <label for="diningBox">Dining In Time</label>
+                            <input name="diningTime" id="diningBox2" type="time" disabled />
+                        </div>
+                    </fieldset>
+            </div>
+            <button class="send" onclick="deliveryMessage()" tyle="submit">Submit Order</button>
+        </form>
+    </div>
+    <div id="divider1">
+        <span id="divider2"></span>
+    </div>
+    <button class="chatbot-toggler">
+        <span class="material-symbols-rounded">mode_comment</span>
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    <div class="chatbot">
+        <header>
+          <h2>Chatbot</h2>
+          <span class="close-btn material-symbols-outlined">close</span>
+        </header>
+        <ul class="chatbox">
+          <li class="chat incoming">
+            <span class="material-symbols-outlined">smart_toy</span>
+            <p>Hi there!<br>How can I help you today?</p>
+          </li>
+        </ul>
+        <div class="chat-input">
+          <textarea placeholder="Enter a message..." spellcheck="false" required></textarea>
+          <span id="send-btn" class="material-symbols-rounded">send</span>
+        </div>
+    </div>
+    <div id="side-cart">
+        <h1>Your Cart</h1>
+        <ul id="cart-items"></ul>
+        <p>Total: <span id="cart-total">RM 0.00</span></p>
+        <button class="checkout" onclick="checkout()">Checkout</button>
+        <button class="closecart" onclick="toggleSideCart()">Close Cart</button>
+    </div>
+    <footer>
+        <div id="findus">
+            <h1>Find Us At</h1>
+            <address>
+                <p>
+                    TARUMT<br \>
+                    Jalan Genting Kelang<br \> 
+                    Setapak, 53300 Kuala Lumpur
+                </p>
+            </address>
+            <p>
+                Monday - Sunday : 8:00 AM - 10:00 PM
+            </p>
+        </div>
+        <div id="contactus">
+            <h1>Contact Us<br \></h1>
+            Call us: <a href="tel:+1123456789">+123456789</a> <br \>
+            Email us: <a href="mailto:g14burger@gmail.com">g14burger@gmail.com</a>
+        </div>
+    </footer>
+    </div>
+</body>
+</html>
